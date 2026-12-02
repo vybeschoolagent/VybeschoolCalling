@@ -885,6 +885,18 @@
   }
 
   // ================================================================ events
+  // Route links ("#/page") are handled here in the capture phase so anchor-scroll
+  // scripts (e.g. embedded preview runtimes) don't treat them as CSS selectors.
+  window.addEventListener("click", (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest?.('a[href^="#/"]');
+    if (!a) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const href = a.getAttribute("href");
+    if (location.hash !== href) location.hash = href;
+  }, true);
+
   document.addEventListener("click", (e) => {
     const t = e.target.closest("[data-lead],[data-agent],[data-campaign],[data-close],[data-src],[data-tab],[data-range],[data-billrange],[data-leadview],[data-hot],[data-refresh],[data-export],[data-theme-toggle]");
     if (!t) return;
