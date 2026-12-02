@@ -3,3 +3,7 @@ node_modules/
 data/
 .env*.local
 .vercel/
+
+.vercel
+.env*
+!.env.example
