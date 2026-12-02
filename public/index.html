@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vybeschool — AI Voice Desk</title>
+  <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="/logo.svg" alt="" class="brand-mark" />
+        <span class="brand-name">Vybe<span>school</span></span>
+      </div>
+
+      <button class="account" type="button">
+        <span class="avatar">V</span>
+        <span class="account-text">
+          <strong id="acctName">Vybeschool</strong>
+          <small>AI Voice Desk</small>
+        </span>
+        <svg class="i" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>
+      </button>
+
+      <label class="search">
+        <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input placeholder="Search" id="globalSearch" />
+        <kbd>Ctrl K</kbd>
+      </label>
+
+      <nav id="nav"></nav>
+
+      <div class="balance-card" id="balanceCard"></div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="toggleSidebar" title="Toggle menu">
+          <svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+        </button>
+        <span class="crumb" id="crumb">Vybeschool</span>
+        <div class="top-right">
+          <div class="source-switch" id="sourceSwitch" title="Where the data comes from">
+            <button data-src="live">Live</button>
+            <button data-src="sample">Sample</button>
+          </div>
+          <span class="pill live-pill" id="livePill"><span class="dot"></span><span id="liveText">0 on calls</span></span>
+          <button class="icon-btn" id="themeBtn" title="Light / dark">
+            <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+          <button class="icon-btn" id="bellBtn" title="Notifications">
+            <svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="sample-banner" id="sampleBanner" hidden>
+        Showing <strong>sample data</strong> for this walkthrough. Switch to <button class="link" data-src="live">Live</button> to see your real calls.
+      </div>
+
+      <main class="content" id="view"></main>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true"></aside>
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/sample.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
