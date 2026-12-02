@@ -3,25 +3,26 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Vybeschool — AI Voice Desk</title>
-  <link rel="icon" href="/logo.svg" type="image/svg+xml" />
+  <title>{{BRAND_TITLE}}</title>
+  <link rel="icon" href="{{BRAND_LOGO}}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/app.css" />
+  <style>{{BRAND_CSS}}</style>
 </head>
 <body>
   <div class="shell">
     <aside class="sidebar" id="sidebar">
       <div class="brand">
-        <img src="/logo.svg" alt="" class="brand-mark" />
-        <span class="brand-name">Vybe<span>school</span></span>
+        <img src="{{BRAND_LOGO}}" alt="" class="brand-mark" />
+        <span class="brand-name">{{BRAND_NAME_HTML}}</span>
       </div>
 
       <button class="account" type="button">
-        <span class="avatar">V</span>
+        <span class="avatar" id="acctInitial">{{BRAND_INITIAL}}</span>
         <span class="account-text">
-          <strong id="acctName">Vybeschool</strong>
-          <small>AI Voice Desk</small>
+          <strong id="acctName">{{BRAND_NAME}}</strong>
+          <small>{{BRAND_TAGLINE}}</small>
         </span>
         <svg class="i" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"/></svg>
       </button>
@@ -35,6 +36,7 @@
       <nav id="nav"></nav>
 
       <div class="balance-card" id="balanceCard"></div>
+      <div class="powered">{{POWERED_BY}}</div>
     </aside>
 
     <div class="main">
@@ -42,7 +44,7 @@
         <button class="icon-btn" id="toggleSidebar" title="Toggle menu">
           <svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
         </button>
-        <span class="crumb" id="crumb">Vybeschool</span>
+        <span class="crumb" id="crumb">{{BRAND_NAME}}</span>
         <div class="top-right">
           <div class="source-switch" id="sourceSwitch" title="Where the data comes from">
             <button data-src="live">Live</button>
@@ -54,6 +56,9 @@
           </button>
           <button class="icon-btn" id="bellBtn" title="Notifications">
             <svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>
+          </button>
+          <button class="icon-btn" id="logoutBtn" title="Sign out" hidden>
+            <svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
           </button>
         </div>
       </header>

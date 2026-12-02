@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in — {{BRAND_TITLE}}</title>
+  <link rel="icon" href="{{BRAND_LOGO}}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/app.css" />
+  <style>{{BRAND_CSS}}</style>
+  <script>try { var t = JSON.parse(localStorage.getItem("vy_theme")); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
+</head>
+<body>
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="brand">
+        <img src="{{BRAND_LOGO}}" alt="" class="brand-mark" />
+        <span class="brand-name">{{BRAND_NAME_HTML}}</span>
+      </div>
+      <h1>Sign in</h1>
+      <p>See your AI agents' calls, leads and results.</p>
+      <form id="loginForm">
+        <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="username" required autofocus /></div>
+        <div class="field"><label for="password">Password</label><input class="input" id="password" name="password" type="password" autocomplete="current-password" required /></div>
+        <div class="login-err" id="err" role="alert"></div>
+        <button class="btn primary" type="submit">Sign in</button>
+      </form>
+      <div class="powered" style="margin-top:16px">{{POWERED_BY}}</div>
+    </div>
+  </div>
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var btn = e.target.querySelector("button"), err = document.getElementById("err");
+      btn.disabled = true; err.textContent = "";
+      try {
+        var r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: e.target.email.value, password: e.target.password.value }) });
+        var j = await r.json().catch(function () { return {}; });
+        if (!r.ok) throw new Error((j.error && j.error.message) || "Couldn't sign in.");
+        location.replace("/");
+      } catch (x) { err.textContent = x.message; e.target.password.value = ""; e.target.password.focus(); }
+      btn.disabled = false;
+    });
+  </script>
+</body>
+</html>
